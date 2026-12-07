@@ -102,6 +102,7 @@ from .const import (
     ATTR_TO_PROPERTY,
     ATTR_TRENDING_TOWARDS,
     CONF_CALCULATE_TO_NOW_UNDEF,
+    CONF_DEFAULT_ENTITY_ID,
     CONF_DURATION,
     CONF_END,
     CONF_HISTORY_QUERY_TIMEOUT,
@@ -224,6 +225,7 @@ PLATFORM_SCHEMA = vol.All(
             vol.Required(CONF_ENTITIES): cv.entity_ids,
             vol.Optional(CONF_REQUIRE_ALL_SOURCES, default=False): cv.boolean,
             vol.Optional(CONF_UNIQUE_ID): cv.string,
+            vol.Optional(CONF_DEFAULT_ENTITY_ID): cv.entity_domain(SENSOR_DOMAIN),
             vol.Optional(CONF_NAME, default=DEFAULT_NAME): cv.string,
             vol.Optional(CONF_START): cv.template,
             vol.Optional(CONF_END): cv.template,
@@ -325,6 +327,10 @@ def _entry_config(hass: HomeAssistant, config_entry: ConfigEntry) -> ConfigType:
         CONF_PRECISION: int(options.get(CONF_PRECISION, DEFAULT_PRECISION)),
         CONF_REQUIRE_ALL_SOURCES: options.get(CONF_REQUIRE_ALL_SOURCES, False),
     }
+    if default_entity_id := options.get(CONF_DEFAULT_ENTITY_ID):
+        config[CONF_DEFAULT_ENTITY_ID] = cv.entity_domain(SENSOR_DOMAIN)(
+            default_entity_id
+        )
 
     for key in (CONF_WEIGHTS, CONF_SOURCE_ATTRIBUTES):
         if key in options:
@@ -446,6 +452,8 @@ class AverageSensor(RestoreSensor):
         self.min_datetime = self.max_datetime = None
 
         self._attr_name = config.get(CONF_NAME, DEFAULT_NAME)
+        # Core treats this as a suggestion; existing registry IDs take priority.
+        self.entity_id = config.get(CONF_DEFAULT_ENTITY_ID, self.entity_id)
         self._attr_native_value: int | float | None = None
         self._attr_native_unit_of_measurement: str | None = None
         self._attr_icon = None
