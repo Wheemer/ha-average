@@ -1,7 +1,7 @@
 name: Dependency graph
 on:
   push:
-    branches: [dev]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '11 4 * * 1'

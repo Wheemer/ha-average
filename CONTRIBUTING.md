@@ -7,7 +7,7 @@ security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## Development
 
-Clone the repository and branch from `dev`; generated source archives omit the
+Clone the repository and branch from `main`; generated source archives omit the
 test suite and development dotfiles. Use a Python 3.14 virtual environment and install
 `python -m pip install -r requirements-dev.txt`. Install hooks with
 `pre-commit install`.
