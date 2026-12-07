@@ -82,6 +82,7 @@ CONF_WEIGHTS: Final = "weights"
 CONF_SOURCE_ATTRIBUTES: Final = "source_attributes"
 
 # Recorder safety limits, configurable through YAML and the options flow.
+CONF_DEFAULT_ENTITY_ID: Final = "default_entity_id"
 CONF_MAX_HISTORY_PERIOD: Final = "max_history_period"
 CONF_HISTORY_QUERY_TIMEOUT: Final = "history_query_timeout"
 DEFAULT_HISTORY_QUERY_TIMEOUT: Final = timedelta(seconds=60)

@@ -18,6 +18,7 @@
           "advanced": {
             "name": "Advanced",
             "data": {
+              "default_entity_id": "Initial entity ID",
               "start": "Start time template",
               "end": "End time template",
               "scan_interval": "History update interval",
@@ -33,6 +34,7 @@
               "history_query_timeout": "History query timeout"
             },
             "data_description": {
+              "default_entity_id": "Optional initial ID such as sensor.pm10_average_24h. Used only when first registered; existing IDs and manual renames are preserved. If occupied, Home Assistant adds a suffix.",
               "start": "Optional template that renders the start of the history range as a datetime or timestamp. Use with end or average window.",
               "end": "Optional template that renders the end of the history range as a datetime or timestamp. Use with start or average window. Leave empty to end at now.",
               "scan_interval": "Minimum time between history recalculations. Does not change how often the source devices report readings.",
@@ -60,7 +62,8 @@
       "invalid_weights": "Use nonnegative numeric weights for configured source IDs, with at least one positive weight.",
       "invalid_source_attributes": "Map configured source IDs to nonempty attribute names.",
       "invalid_undefined_value": "Use a finite numeric undefined-value fallback; boolean, infinity and NaN values are not allowed.",
-      "invalid_name": "Enter a nonempty sensor name."
+      "invalid_name": "Enter a nonempty sensor name.",
+      "invalid_default_entity_id": "Enter a valid sensor entity ID, for example sensor.pm10_average_24h."
     },
     "abort": {
       "duplicate_unique_id": "This YAML unique ID belongs to conflicting sensor definitions. Give each sensor a distinct unique_id. The existing entry was not overwritten.",
@@ -85,6 +88,7 @@
           "advanced": {
             "name": "Advanced",
             "data": {
+              "default_entity_id": "Initial entity ID",
               "start": "Start time template",
               "end": "End time template",
               "scan_interval": "History update interval",
@@ -100,6 +104,7 @@
               "history_query_timeout": "History query timeout"
             },
             "data_description": {
+              "default_entity_id": "Optional initial ID such as sensor.pm10_average_24h. Used only when first registered; existing IDs and manual renames are preserved. If occupied, Home Assistant adds a suffix.",
               "start": "Optional template that renders the start of the history range as a datetime or timestamp. Use with end or average window.",
               "end": "Optional template that renders the end of the history range as a datetime or timestamp. Use with start or average window. Leave empty to end at now.",
               "scan_interval": "Minimum time between history recalculations. Does not change how often the source devices report readings.",
@@ -127,7 +132,8 @@
       "invalid_weights": "Use nonnegative numeric weights for configured source IDs, with at least one positive weight.",
       "invalid_source_attributes": "Map configured source IDs to nonempty attribute names.",
       "invalid_undefined_value": "Use a finite numeric undefined-value fallback; boolean, infinity and NaN values are not allowed.",
-      "invalid_name": "Enter a nonempty sensor name."
+      "invalid_name": "Enter a nonempty sensor name.",
+      "invalid_default_entity_id": "Enter a valid sensor entity ID, for example sensor.pm10_average_24h."
     }
   },
   "issues": {

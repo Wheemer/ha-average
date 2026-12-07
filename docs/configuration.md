@@ -36,6 +36,25 @@ that reflects whether a partial reading is acceptable.
 
 ### Advanced settings
 
+**Initial entity ID** optionally suggests an address when the sensor is first
+registered. It is separate from the display name and stable `unique_id`. Existing
+entity IDs and manual renames take priority; changing this option does not rename
+an existing sensor. If an address is occupied, Home Assistant adds a numeric suffix.
+For an existing sensor, change its entity ID in the entity settings instead.
+
+```yaml
+sensor:
+  - platform: average
+    unique_id: pm10_average_24h
+    default_entity_id: sensor.pm10_average_24h
+    name: PM10 average over 24 hours
+    duration:
+      hours: 24
+    precision: 1
+    entities:
+      - sensor.pm10_n_ii_sds0x1_pm10
+```
+
 | Setting | Purpose |
 | --- | --- |
 | **Averaging window** | Use recorded history for a fixed duration. Leave unset for a current-value average. |
@@ -214,6 +233,7 @@ is applied. Clear the mapping to restore equal weighting.
 | `entities` | Required | Source entity IDs. YAML groups are expanded into their members when the sensor is created. |
 | `name` | `Average` | Sensor name. |
 | `unique_id` | Optional | Stable sensor identity; preserve existing values. |
+| `default_entity_id` | Unset | Optional initial `sensor.*` address. Existing IDs and manual renames are never overwritten. Occupied addresses receive a suffix. |
 | `require_all_sources` | `false` | Require every source to be valid. |
 | `duration` | Unset | Averaging window as a time-period mapping, seconds, or a quoted duration string. |
 | `start` / `end` | Unset | Templates returning datetimes or timestamps. |
