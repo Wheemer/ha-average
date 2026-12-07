@@ -9,7 +9,7 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-CUSTOM-FD7E14?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](https://hacs.xyz/)
 [![Release](https://img.shields.io/github/v/release/Wheemer/ha-average?style=for-the-badge)](https://github.com/Wheemer/ha-average/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Wheemer/ha-average/total?style=for-the-badge)](https://github.com/Wheemer/ha-average/releases)
-[![GitHub Activity](https://img.shields.io/github/last-commit/Wheemer/ha-average/dev?style=for-the-badge&logo=github&logoColor=white&label=UPDATED&labelColor=555555&color=22C55E)](https://github.com/Wheemer/ha-average/commits/dev/)
+[![GitHub Activity](https://img.shields.io/github/last-commit/Wheemer/ha-average/main?style=for-the-badge&logo=github&logoColor=white&label=UPDATED&labelColor=555555&color=22C55E)](https://github.com/Wheemer/ha-average/commits/main/)
 [![License](https://img.shields.io/badge/LICENSE-CC%20BY--NC--SA%204.0-64748B?style=for-the-badge&labelColor=555555)](LICENSE.md)
 
 [Features](#features) • [Install](#install) • [Configure](#configure) • [YAML Examples](#yaml-examples) • [Configuration reference](docs/configuration.md)

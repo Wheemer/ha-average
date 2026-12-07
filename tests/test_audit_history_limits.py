@@ -6,8 +6,10 @@ from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
+import homeassistant.util.dt as dt_util
 import pytest
 import voluptuous as vol
+from homeassistant.core import State
 from homeassistant.helpers.schema_config_entry_flow import SchemaFlowError
 
 from custom_components.average.config_flow import (
@@ -23,13 +25,11 @@ from custom_components.average.sensor import (
 )
 
 
-@pytest.mark.parametrize("configured", [False, True])
-async def test_excessive_history_window_is_not_queried(hass, caplog, configured):
+async def test_excessive_history_window_is_not_queried(hass, caplog):
     """Reject oversized windows instead of returning a truncated average."""
     hass.states.async_set("sensor.a", "20")
     config = {"entities": ["sensor.a"], "duration": timedelta(days=60)}
-    if configured:
-        config["max_history_period"] = timedelta(days=7)
+    config["max_history_period"] = timedelta(days=7)
     sensor = AverageSensor(hass, config)
     recorder = Mock(async_add_executor_job=AsyncMock(return_value={}))
     with patch("custom_components.average.sensor.get_instance", return_value=recorder):
@@ -38,6 +38,74 @@ async def test_excessive_history_window_is_not_queried(hass, caplog, configured)
     assert sensor.native_value is None
     assert not sensor.available
     assert "max_history_period" in caplog.text
+
+
+async def test_default_preserves_long_history_windows(hass):
+    """No implicit date limit may reject previously valid YAML."""
+    hass.states.async_set("sensor.a", "20")
+    sensor = AverageSensor(
+        hass, {"entities": ["sensor.a"], "duration": timedelta(days=60)}
+    )
+    recorder = Mock(async_add_executor_job=AsyncMock(return_value={}))
+    with patch("custom_components.average.sensor.get_instance", return_value=recorder):
+        await sensor._async_update_state()
+    recorder.async_add_executor_job.assert_called_once()
+    assert sensor.native_value == 20
+
+
+async def test_exact_reported_epoch_yaml_survives_import_without_implicit_limit(hass):
+    """The reported YAML must remain usable after YAML-to-entry conversion."""
+    config = PLATFORM_SCHEMA(
+        {
+            "platform": "average",
+            "name": "Speedtest Download Average",
+            "start": "{{ 0 }}",
+            "end": "{{ now() }}",
+            "entities": ["sensor.speedtest_download"],
+        }
+    )
+    options = _yaml_config_to_options(config)
+    assert "max_history_period" not in options
+    runtime = _entry_config(
+        hass, SimpleNamespace(data={}, options=options, entry_id="epoch-sensor")
+    )
+    hass.states.async_set(
+        "sensor.speedtest_download", "80", {"unit_of_measurement": "Mbit/s"}
+    )
+    sensor = AverageSensor(hass, runtime)
+    recorder = Mock(async_add_executor_job=AsyncMock(return_value={}))
+    with patch("custom_components.average.sensor.get_instance", return_value=recorder):
+        await sensor._async_update_state()
+    assert sensor.native_value == 80
+    assert sensor.start.timestamp() == 0
+    recorder.async_add_executor_job.assert_called_once()
+
+
+async def test_epoch_average_keeps_original_boundary_weighting(hass):
+    """Do not silently clamp the calculation to the first retained reading."""
+    now = dt_util.utcnow().replace(microsecond=0)
+    source = "sensor.speedtest_download"
+    config = PLATFORM_SCHEMA(
+        {
+            "platform": "average",
+            "name": "Speedtest Download Average",
+            "start": "{{ 0 }}",
+            "end": "{{ now() }}",
+            "entities": [source],
+        }
+    )
+    hass.states.async_set(source, "100")
+    rows = [
+        State(source, "10", last_changed=now - timedelta(days=1)),
+        State(source, "100", last_changed=now - timedelta(hours=12)),
+    ]
+    recorder = Mock(async_add_executor_job=AsyncMock(return_value={source: rows}))
+    sensor = AverageSensor(hass, config)
+    with patch("custom_components.average.sensor.get_instance", return_value=recorder):
+        await sensor._async_update_state()
+    assert sensor.native_value == 10.0
+    assert sensor.start.timestamp() == 0
+    recorder.async_add_executor_job.assert_called_once()
 
 
 async def test_deliberately_longer_history_window_can_be_configured(hass):

@@ -16,7 +16,7 @@ repository:
   has_downloads: false
 
   # Updates the default branch for this repository.
-  default_branch: dev
+  default_branch: main
 
   # Either `true` to allow merging pull requests with a merge commit, or `false`
   # to prevent merging pull requests with merge commits.
@@ -70,7 +70,7 @@ labels:
     description: "This will not be worked on."
 
 branches:
-  - name: dev
+  - name: main
     # https://developer.github.com/v3/repos/branches/#update-branch-protection
     # Branch Protection settings. Set to null to disable
     protection:
