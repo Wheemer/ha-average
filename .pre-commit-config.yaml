@@ -41,7 +41,7 @@ repos:
       # Uncomment lines below if you want to follow classical GitHub flow style development
 #      - id: no-commit-to-branch
 #        args:
-#          - --branch=dev
+#          - --branch=main
   - repo: local
     hooks:
       # Run mypy through our wrapper script in order to get the possible
