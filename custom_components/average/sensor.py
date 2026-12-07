@@ -116,7 +116,6 @@ from .const import (
     CONF_START,
     CONF_WEIGHTS,
     DEFAULT_HISTORY_QUERY_TIMEOUT,
-    DEFAULT_MAX_HISTORY_PERIOD,
     DEFAULT_NAME,
     DEFAULT_PRECISION,
     DOMAIN,
@@ -410,9 +409,7 @@ class AverageSensor(RestoreSensor):
         self._start_template = start
         self._end_template = end
         self._duration = duration
-        self._max_history_period = config.get(
-            CONF_MAX_HISTORY_PERIOD, DEFAULT_MAX_HISTORY_PERIOD
-        )
+        self._max_history_period = config.get(CONF_MAX_HISTORY_PERIOD)
         self._history_query_timeout = config.get(
             CONF_HISTORY_QUERY_TIMEOUT, DEFAULT_HISTORY_QUERY_TIMEOUT
         )
@@ -957,7 +954,10 @@ class AverageSensor(RestoreSensor):
         if end <= start:
             return
 
-        if end - start > self._max_history_period:
+        if (
+            self._max_history_period is not None
+            and end - start > self._max_history_period
+        ):
             if not self._history_range_exceeded:
                 _LOGGER.error(
                     'History window for "%s" exceeds max_history_period (%s); '

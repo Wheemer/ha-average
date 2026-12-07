@@ -41,7 +41,7 @@ that reflects whether a partial reading is acceptable.
 | **Averaging window** | Use recorded history for a fixed duration. Leave unset for a current-value average. |
 | **Start / end time templates** | Use templates for a custom calculation period. |
 | **History update interval** | Minimum interval between history refreshes; defaults to 20 seconds. Actual refresh timing also depends on Home Assistant's polling schedule. |
-| **Maximum history query window** | Refuse oversized recorder ranges; defaults to 31 days. |
+| **Maximum history query window** | Optional limit that refuses oversized recorder ranges; unset by default. |
 | **History query timeout** | Stop waiting after 60 seconds by default; retain the running SQL job to prevent overlaps. |
 | **Source attributes** | Optional mapping of source IDs to attribute names, such as `weather.home: humidity`. |
 | **Source weights** | Optional mapping of configured source IDs to relative weights. Leave empty for equal weights. |
@@ -218,7 +218,7 @@ is applied. Clear the mapping to restore equal weighting.
 | `duration` | Unset | Averaging window as a time-period mapping, seconds, or a quoted duration string. |
 | `start` / `end` | Unset | Templates returning datetimes or timestamps. |
 | `scan_interval` | 20 seconds | Configurable positive minimum between history refreshes. Shorter values can increase SQL frequency, especially with strict source events; there is no forced 20-second floor. |
-| `max_history_period` | 31 days | Maximum recorder range allowed per calculation. Oversized ranges make the sensor unavailable and log an error; they are never truncated. |
+| `max_history_period` | Unset | Optional maximum recorder range allowed per calculation. Oversized ranges make the sensor unavailable and log an error; they are never truncated. |
 | `history_query_timeout` | 60 seconds | Maximum wait for each recorder query. Timed-out SQL finishes in the background; no replacement query overlaps it. |
 | `source_attributes` | Unset | Mapping of explicitly configured source entity IDs to attribute names. Unmapped sources keep their default reading. |
 | `weights` | Unset | Mapping of explicitly configured source entity IDs to nonnegative relative weights. Omitted sources use weight 1. At least one source must have a positive weight. |
@@ -262,11 +262,12 @@ duration: "02:30:00"
 
 ### History safety limits
 
-The effective recorder range is limited to 31 days by default, including ranges
-produced by templates. An excessive range makes the sensor unavailable and logs
-an error before querying Recorder. It never silently averages a shortened window.
-For an existing longer average, set **Advanced > Maximum history query window**
-or `max_history_period` to a deliberately chosen positive duration:
+There is no implicit date-range limit. Existing configurations, including
+`start: '{{ 0 }}'`, keep their original requested period. To deliberately limit
+queries, set **Advanced > Maximum history query window** or `max_history_period`
+to a positive duration. A range exceeding that explicit limit makes the sensor
+unavailable and logs an error before querying Recorder. It never silently
+averages a shortened window:
 
 ```yaml
 duration:
@@ -285,7 +286,13 @@ A permanently blocked database query still needs its database problem resolved;
 the timeout does not terminate SQL or repair the database. Larger configured
 windows can still consume substantial memory and CPU. These limits affect history
 averages, not current-value averages. Both controls are editable through YAML and
-UI options; clearing either UI control restores its default limit.
+UI options; clearing the maximum history window removes that optional limit,
+while clearing the query timeout restores its default timeout.
+
+The legacy epoch-start calculation can extend the first retained numeric reading
+back to the requested start, even if Recorder has purged earlier records. This
+behavior is preserved for compatibility; it is not an estimate of missing historic
+measurements. Choose a rolling duration only if that is the average you intend.
 
 ### Undefined history values
 

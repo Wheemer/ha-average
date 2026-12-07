@@ -44,7 +44,7 @@
               "ignore_undef": "Allow averaging valid history intervals when the latest recorded reading is undefined. Does not override strict source availability.",
               "calculate_to_now_undef": "Assume the last valid reading continues through undefined history intervals. Requires Ignore undefined history intervals.",
               "source_attributes": "Optional mapping such as weather.home: humidity. Unmapped sources keep their default reading. Combine compatible quantities and units; missing attributes are invalid readings. Clear the mapping to use defaults. To measure a different quantity, create a new average to keep its history separate.",
-              "max_history_period": "Maximum recorder range per calculation. Defaults to 31 days when cleared. Longer ranges fail visibly without truncation. Increase deliberately for longer averages.",
+              "max_history_period": "Optional maximum recorder range per calculation. When cleared, existing long-history configurations remain supported. Configured limits reject longer ranges without truncating them.",
               "history_query_timeout": "Maximum time to wait for each recorder query. Defaults to 60 seconds when cleared. A timeout makes the sensor unavailable; the SQL job finishes in the background and no replacement query overlaps it."
             }
           }
@@ -111,7 +111,7 @@
               "ignore_undef": "Allow averaging valid history intervals when the latest recorded reading is undefined. Does not override strict source availability.",
               "calculate_to_now_undef": "Assume the last valid reading continues through undefined history intervals. Requires Ignore undefined history intervals.",
               "source_attributes": "Optional mapping such as weather.home: humidity. Unmapped sources keep their default reading. Combine compatible quantities and units; missing attributes are invalid readings. Clear the mapping to use defaults. To measure a different quantity, create a new average to keep its history separate.",
-              "max_history_period": "Maximum recorder range per calculation. Defaults to 31 days when cleared. Longer ranges fail visibly without truncation. Increase deliberately for longer averages.",
+              "max_history_period": "Optional maximum recorder range per calculation. When cleared, existing long-history configurations remain supported. Configured limits reject longer ranges without truncating them.",
               "history_query_timeout": "Maximum time to wait for each recorder query. Defaults to 60 seconds when cleared. A timeout makes the sensor unavailable; the SQL job finishes in the background and no replacement query overlaps it."
             }
           }
