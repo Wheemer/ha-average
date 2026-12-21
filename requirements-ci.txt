@@ -1,5 +1,8 @@
 # Keep the Core-maintained fixture version aligned with our tested Core series.
-pytest-homeassistant==2026.12.0
+pytest-homeassistant==2026.12.2
+# The fixture patches habluetooth.util.recover_adapter, removed in habluetooth 10.
+# Remove this test-only bound once pytest-homeassistant supports the new API.
+habluetooth<10
 pytest-cov>=7.1.0
-ruff==0.17.6
+ruff==0.17.7
 bandit==1.9.4
