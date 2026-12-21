@@ -36,6 +36,12 @@ image updates into one weekly `test-stack` PR; GitHub Actions updates remain a
 separate weekly group. Both fixture and newer-plugin checks must pass before
 merging. Dependency maintenance does not authorize a live installation or release.
 
+The current fixture package still patches `habluetooth.util.recover_adapter`,
+which habluetooth 10 removed. `requirements-ci.txt` temporarily limits that
+test-only dependency to `<10`; remove the bound after a fixture update supports
+the new API and both test jobs pass. This does not constrain the integration's
+runtime dependencies or Home Assistant installations.
+
 ## Metadata and releases
 
 `custom_components/average/manifest.json` is authoritative for the integration
