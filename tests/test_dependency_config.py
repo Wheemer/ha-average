@@ -2,12 +2,27 @@
 
 import re
 from importlib.metadata import requires
+from importlib.util import find_spec
 from pathlib import Path
 
 import yaml
 from packaging.requirements import Requirement
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_bluetooth_bound_matches_fixture_api():
+    """Do not allow an API-breaking update while fixtures still patch that API."""
+    plugin = find_spec("pytest_homeassistant.plugins")
+    assert plugin is not None
+    assert plugin.origin is not None
+    if "habluetooth.util.recover_adapter" in Path(plugin.origin).read_text():
+        bluetooth = next(
+            Requirement(line)
+            for line in (ROOT / "requirements-ci.txt").read_text().splitlines()
+            if line.startswith("habluetooth")
+        )
+        assert "10.0.0" not in bluetooth.specifier
 
 
 def test_test_image_matches_core_and_fixture_requirements():
